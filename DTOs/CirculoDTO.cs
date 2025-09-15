@@ -1,8 +1,10 @@
-﻿using System;
+﻿using System.ComponentModel.DataAnnotations;
 
-public class Class1
+namespace geomasterApi.DTO
 {
-	public Class1()
-	{
-	}
+    public class CirculoDTO : FormaDTO
+    {
+        [Range(0.0001, double.MaxValue, ErrorMessage = "O raio deve ser positivo.")]
+        public double Raio { get; set; }
+    }
 }

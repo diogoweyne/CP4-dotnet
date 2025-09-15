@@ -1,4 +1,8 @@
-﻿using GeoMasterAPI.Models;
+﻿// Diogo Paquete Weyne - RM558380
+// Gustavo Tonato Maia - 555393
+// João Victor de Souza - RM555290
+
+using GeoMasterAPI.Models;
 using GeoMasterAPI.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -21,7 +25,7 @@ namespace GeoMasterAPI.Controllers
         public IActionResult CalcularAreaCirculo([FromBody] Circulo circulo)
         {
             if (circulo.Raio <= 0)
-                return BadRequest("Erro: o raio deve ser maior que zero.");
+                return BadRequest("O raio deve ser maior que 0.");
 
             return Ok(_service.CalcularArea(circulo));
         }
@@ -32,7 +36,7 @@ namespace GeoMasterAPI.Controllers
         public IActionResult CalcularAreaRetangulo([FromBody] Retangulo retangulo)
         {
             if (retangulo.Largura <= 0 || retangulo.Altura <= 0)
-                return BadRequest("Erro: largura e altura devem ser maiores que zero.");
+                return BadRequest("A largura e altura devem ser maiores que .");
 
             return Ok(_service.CalcularArea(retangulo));
         }
@@ -43,7 +47,7 @@ namespace GeoMasterAPI.Controllers
         public IActionResult CalcularVolumeEsfera([FromBody] Esfera esfera)
         {
             if (esfera.Raio <= 0)
-                return BadRequest("Erro: o raio deve ser maior que zero.");
+                return BadRequest("O raio deve ser maior que 0")
 
             return Ok(_service.CalcularVolume(esfera));
         }
